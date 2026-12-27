@@ -227,6 +227,7 @@ MAILERS = {
 }
 
 CORS_ALLOWED_ORIGINS = _environment_list(
+    print("CORS_ALLOWED_ORIGINS:", os.environ.get("CORS_ALLOWED_ORIGINS"))
     'CORS_ALLOWED_ORIGINS',
     'http://localhost:3000' if DEBUG else '',
 )

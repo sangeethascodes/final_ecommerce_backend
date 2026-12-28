@@ -250,7 +250,5 @@ CORS_ALLOWED_ORIGINS = _environment_list(
     'CORS_ALLOWED_ORIGINS',
     'http://localhost:3000' if DEBUG else '',
 )
-
-print("CORS_ALLOWED_ORIGINS:", os.environ.get("CORS_ALLOWED_ORIGINS"))
 if not DEBUG and not CORS_ALLOWED_ORIGINS:
     raise ImproperlyConfigured('CORS_ALLOWED_ORIGINS must be set when DEBUG is disabled.')

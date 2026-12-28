@@ -68,8 +68,13 @@ REST_FRAMEWORK = {
     
 }
 
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+
+    # your other middleware...
+
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
@@ -210,11 +215,25 @@ STATIC_URL = 'static/'
 
 MEDIA_URL = '/images/'
 
-STATICFILES_DIRS=[
+STATIC_URL = '/static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+STATICFILES_DIRS = [
     BASE_DIR / 'static'
 ]
 
-MEDIA_ROOT='static/images'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 
 # Email
@@ -227,8 +246,11 @@ MAILERS = {
 }
 
 CORS_ALLOWED_ORIGINS = _environment_list(
+    
     'CORS_ALLOWED_ORIGINS',
     'http://localhost:3000' if DEBUG else '',
 )
+
+print("CORS_ALLOWED_ORIGINS:", os.environ.get("CORS_ALLOWED_ORIGINS"))
 if not DEBUG and not CORS_ALLOWED_ORIGINS:
     raise ImproperlyConfigured('CORS_ALLOWED_ORIGINS must be set when DEBUG is disabled.')
